@@ -1,0 +1,80 @@
+@font-face{font-family:B;src:url(barlow-latin-800-normal.woff2)}
+@font-face{font-family:A;src:url(anton-latin-400-normal.woff2)}
+*{box-sizing:border-box;user-select:none}
+body{margin:0;color:white;background:#09132b;font:clamp(16px,2vw,30px) B}
+body:before{content:'';position:fixed;inset:-30px;background:center/cover url(design/menu.png);filter:blur(18px) brightness(.48);z-index:-1}
+canvas,#ui{position:fixed;inset:0}
+#ui{z-index:2;overflow:auto}
+#ui.home{background:center/100% 100% no-repeat url(design/menu.png);font-size:min(1vw,2vh);height:min(100%,71vw);width:min(100%,213vh);margin:auto}
+button,.pill,article,.card{color:white;background:linear-gradient(#192c56,#070e28 85%);border:max(2px,.17em) solid #ffcb1d;border-radius:1.4em;box-shadow:inset 0 2px 2px #fff9,0 .2em .24em #000a,inset 0 -3px 1px #0006;display:flex;align-items:center;justify-content:center;gap:.4em;padding:.45em .85em}
+button,.pill{font:inherit;cursor:pointer;text-transform:uppercase;touch-action:manipulation;text-shadow:0 2px 2px black;transition:transform .12s}
+button:hover{filter:brightness(1.22);transform:scale(1.035)}
+button:active{transform:scale(.95)}
+button:disabled{filter:saturate(.3);cursor:default}
+button:focus-visible{outline:4px solid cyan}
+.gold{background:linear-gradient(#fffaaa,#fff000 18%,#ffb408 88%,#ff9800);color:#081635;text-shadow:0 2px #fff6;border-color:#ffda21;box-shadow:inset 0 0 0 .09em #fff7a0,inset 0 -.18em .1em #fb8700,0 .12em #af5200,0 .22em .26em #000a}
+i{display:block;background:url(design/buttons.png) no-repeat;flex:none}
+nav,footer,aside,.row,header{display:flex;align-items:center;gap:.55em;justify-content:center}
+nav{position:absolute;top:2%;right:1.4%;gap:1em}
+nav button{padding:0;border:0;box-shadow:none;background:transparent}
+nav button i{width:5.6em;height:5.6em}
+.pill{cursor:default;font-size:2.45em;height:1.85em;min-width:6.2em;padding:.12em .5em;border-width:.08em;font-style:italic}
+aside{position:absolute;top:36%;left:1.7%;align-items:flex-start;flex-direction:column;gap:1.2em}
+aside button,footer button{padding:0 .55em;height:2.88em;font:italic 2.17em/.96 A;letter-spacing:.02em;border-radius:1em;border-width:.09em}
+aside button{width:9.8em;justify-content:flex-start;text-align:left}
+aside button:first-child{width:9em}
+aside button:nth-child(2) span{font-size:.84em}
+footer{position:absolute;bottom:3.4%;width:100%;gap:1.6em}
+footer button{width:8.4em;font-size:2.55em;height:2.45em}
+footer .gold{font:italic 5.9em/.95 B;width:5.4em;height:1.4em;gap:.24em;border-radius:.54em;letter-spacing:.02em}
+.triangle{border-left:.65em solid;border-top:.39em solid transparent;border-bottom:.39em solid transparent;border-radius:.12em;transform:skew(-9deg)}
+header{justify-content:space-between;padding:.55em 2%;background:#071535ba}
+header .pill{font-size:1em}
+h2{margin:.2em;text-transform:uppercase;font:italic 1.4em A;letter-spacing:.04em}
+article{margin:3vh auto;width:min(94%,1050px);flex-direction:column;text-align:center;padding:1em;gap:.75em}
+.row{flex-wrap:wrap}
+.card{flex-direction:column;border-radius:.7em;padding:.55em;border-width:2px}
+.sprite{display:inline-block;flex:none}
+b{color:gold}
+#ui.drive{pointer-events:none;touch-action:none}
+#ui.drive button{pointer-events:auto}
+.hud,.keys{display:flex;align-items:center;justify-content:space-between;padding:2%;font-size:clamp(14px,2vw,26px)}
+.keys{position:absolute;bottom:0;width:100%}
+.keys button{touch-action:none;padding:0;border:none}
+.keys span{display:flex;gap:1vw}
+small{font: .78em B}
+@media(max-aspect-ratio:1/1){
+#ui.home{font-size:1.45vw;height:100%;background-image:url(design/mobile.png)}
+aside{top:auto;bottom:17%;left:0;width:100%;flex-direction:row;gap:1vw}
+aside button,aside button:first-child{width:32vw;height:min(16vw,15vh);flex-direction:column;font-size:3.15vw;text-align:center;justify-content:center;gap:.12em}
+aside br{display:none}
+footer{bottom:3%;font-size:min(.88vw,.85vh)}
+footer button{font-size:3.4em;height:4em}
+footer .gold{font-size:7.6em;height:2em}
+nav{flex-wrap:wrap;width:36%;justify-content:flex-end}
+nav button i{width:8em;height:8em}
+header{font-size:3.5vw}
+}
+.home aside i,.home .pill i{clip-path:circle(37%);transform:scale(1.22)}
+.home footer i{clip-path:circle(37%);transform:scale(1.15)}
+.home footer button:not(.gold){font-family:B;font-size:3em;width:7.1em;height:2.1em}
+.home aside button{font-family:B;font-size:2.36em;height:2.65em;width:9em}
+.home aside button:first-child{width:8.4em}
+#ui.page{background:linear-gradient(#07152f50,#030b21ad);backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:2}
+header button{padding:0;border:0}
+article{border-width:3px;border-radius:1em;font-size:clamp(16px,min(2.15vw,4vh),32px)}
+.page button{font-style:italic}
+.page .card{font-size:.9em}
+.page .gold{padding:.45em 1.2em}
+.drive .card{font-size:.85em}
+.drive .keys b{background:#07152fea}
+@media(max-aspect-ratio:1/1){
+.home aside button,.home aside button:first-child{font-size:3.3vw;width:32vw;height:min(16vw,15vh)}
+.home footer button:not(.gold){font-size:3.6em;height:4em;width:8.4em;flex-direction:column}
+.home nav .pill{font-size:3.35em}
+.home footer i{width:1.8em!important;height:1.8em!important}
+}
+@media(max-width:520px){.keys button{font-size:4vw}.keys .card{font-size:3vw;padding:.5em}.hud .card{max-width:55vw}}
+@media(min-aspect-ratio:1.001){aside button:nth-child(2) span{font-size:.72em;letter-spacing:0}aside button:nth-child(2){gap:.15em;padding-left:.4em}}
+footer svg{width:1.35em;height:1.35em;fill:white;filter:drop-shadow(0 2px 1px black)}
