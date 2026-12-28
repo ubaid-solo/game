@@ -78,3 +78,9 @@ article{border-width:3px;border-radius:1em;font-size:clamp(16px,min(2.15vw,4vh),
 @media(max-width:520px){.keys button{font-size:4vw}.keys .card{font-size:3vw;padding:.5em}.hud .card{max-width:55vw}}
 @media(min-aspect-ratio:1.001){aside button:nth-child(2) span{font-size:.72em;letter-spacing:0}aside button:nth-child(2){gap:.15em;padding-left:.4em}}
 footer svg{width:1.35em;height:1.35em;fill:white;filter:drop-shadow(0 2px 1px black)}
+#radar{position:absolute;inset:auto auto 18% 2%;width:clamp(84px,19vmin,200px);border:3px solid #fff9;border-radius:50%;box-shadow:0 4px 12px #0007}
+.camera{position:absolute;top:24%;right:2%;border:0;padding:0}
+#speed,#goal,#score{background:#0b1625cc;color:white;padding:.46em .77em;border-radius:.45em;text-shadow:0 1px 3px black}
+#speed{font-style:italic;font-size:1.2em}
+@media(max-width:560px){#speed{font-size:.85em}}
+@media(max-height:530px){#radar{bottom:25%}}

@@ -79,10 +79,10 @@ function selectMode(){
  page('Mode select',row(modes.map((m,i)=>btn(icon([12,29,27,26,31][i],3)+m,()=>{mode=i;time=i===1?2:0;selectMap()},'card'))))
 }
 function selectMap(){
- page('Map select',row(maps.map((m,i)=>btn(sprite('city',[3,0,2,4,13][i],4)+m,()=>{city=i;selectMap()},'card '+(i===city?'gold':''))))+row(['Day','Sunset','Night'].map((m,i)=>btn(icon(i===2?39:38)+m,()=>{time=i;selectMap()},time===i?'gold':'')))+goldBtn('Start',()=>data.trained?launch():guide(launch,selectMap)),selectMode)
+ page('Map select',row(maps.map((m,i)=>btn(sprite('city',[3,0,2,4,13][i],4)+m,()=>{city=i;selectMap()},'card '+(i===city?'gold':''))))+row(['Day','Sunset','Night'].map((m,i)=>btn(icon(i===2?39:38)+m,()=>{time=i;selectMap()},time===i?'gold':'')))+goldBtn('Start',()=>data.cityTrained?launch():guide(launch,selectMap)),selectMode)
 }
 function guide(next,back){
- page('How to play',row([icon(1),'Steer with arrows or A / D',icon(2)])+'Auto drive · Hold W to accelerate or S to brake.'+row([sprite('people',22,2),'Pick up a rider',sprite('people',23,2),'Drop off for 100 coins'])+'Avoid traffic. Press Esc to pause.'+goldBtn('Got it',()=>{data.trained=true;save();next()}),back)
+ page('How to play',row([icon(1),'Steer with arrows or A / D',icon(2)])+'Hold W or ↑ for gas, S or ↓ to brake and reverse. Hold left or right to turn. Space for handbrake. C changes camera.'+row([sprite('people',22,2),'Pick up a rider',sprite('people',23,2),'Drop off for 100 coins'])+'Slow down inside the beacon. Follow the gold dot on the map. Esc pauses.'+goldBtn('Got it',()=>{data.cityTrained=true;save();next()}),back)
 }
 function load(src){
  return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.body.append(s)})
